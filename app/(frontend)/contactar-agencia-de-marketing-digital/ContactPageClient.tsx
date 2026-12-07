@@ -13,6 +13,7 @@ import {
   getOrCreateSubmissionId,
 } from '@/lib/contact/client-attribution';
 import { pushGenerateLead } from '@/lib/contact/analytics';
+import { validateContactFormClient } from '@/lib/contact/client-form-validation';
 
 interface ContactPageClientProps {
   casosDeExito: any[];
@@ -97,6 +98,21 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
   };
 
   const submitRequest = async (submissionAction: 'submit' | 'reconcile') => {
+    if (submissionAction === 'submit') {
+      const clientError = validateContactFormClient({
+        ...formData,
+        privacyConsent,
+        marketingConsent,
+      });
+      if (clientError) {
+        setSubmitStatus({
+          success: false,
+          message: clientError,
+        });
+        return;
+      }
+    }
+
     // Obtener token de reCAPTCHA V2
     const recaptchaToken = previewSimulation ? undefined : recaptchaRef.current?.getValue();
     
@@ -305,6 +321,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                     placeholder="Déjanos aquí tu nombre"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     required
+                    aria-required="true"
                   />
                 </div>
                 
@@ -322,6 +339,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                     placeholder="Correo electrónico dónde te contactaremos"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     required
+                    aria-required="true"
                   />
                 </div>
               </div>
@@ -338,6 +356,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                     onChange={handleChange}
                     disabled={isPendingConfirmation || isSubmitting}
                     required={Boolean(formData.phone)}
+                    aria-required={formData.phone ? 'true' : undefined}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   >
                     <option value="">Selecciona</option>
@@ -408,6 +427,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   disabled={isPendingConfirmation || isSubmitting}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   required
+                  aria-required="true"
                 >
                   <option value="" disabled>Selecciona una opción</option>
                   <option value="owner">Soy dueño/a, socio/a o cofundador/a</option>
@@ -431,6 +451,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       maxLength={250}
                       required
+                      aria-required="true"
                     />
                   </div>
                 )}
@@ -448,6 +469,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   disabled={isPendingConfirmation || isSubmitting}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   required
+                  aria-required="true"
                 >
                   <option value="" disabled>Selecciona una opción</option>
                   <option value="d2c">Vendemos principalmente D2C</option>
@@ -476,6 +498,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       maxLength={250}
                       required
+                      aria-required="true"
                     />
                   </div>
                 )}
@@ -505,6 +528,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   disabled={isPendingConfirmation || isSubmitting}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   required
+                  aria-required="true"
                 >
                   <option value="" disabled>Selecciona una opción</option>
                   <option value="over_100k">Más de US$100.000</option>
@@ -530,6 +554,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       maxLength={250}
                       required
+                      aria-required="true"
                     />
                   </div>
                 )}
@@ -547,6 +572,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   disabled={isPendingConfirmation || isSubmitting}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   required
+                  aria-required="true"
                 >
                   <option value="" disabled>Selecciona una opción</option>
                   <option value="0_30_days">Quiero iniciar un proyecto en los próximos 30 días</option>
@@ -571,6 +597,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                       maxLength={250}
                       required
+                      aria-required="true"
                     />
                   </div>
                 )}
@@ -591,6 +618,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   maxLength={1000}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   required
+                  aria-required="true"
                 ></textarea>
               </div>
               
@@ -598,15 +626,18 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                 <label className="flex items-start gap-3 [font-family:var(--font-dm-sans),sans-serif] font-medium text-[12px] leading-[16px] tracking-[0.4px] text-[#453A53]">
                   <input
                     type="checkbox"
+                    id="privacyConsent"
                     checked={privacyConsent}
                     onChange={(event) => setPrivacyConsent(event.target.checked)}
                     disabled={isPendingConfirmation || isSubmitting}
                     className="mt-1 h-4 w-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500"
                     required
+                    aria-required="true"
                   />
                   <span>
                     Acepto el tratamiento de mis datos según la
                     <a href="/politica-de-privacidad" className="text-purple-700 font-semibold hover:underline ml-1">Política de Privacidad</a>
+                    <span className="text-red-500"> *</span>
                   </span>
                 </label>
                 <label className="flex items-start gap-3 [font-family:var(--font-dm-sans),sans-serif] font-medium text-[12px] leading-[16px] tracking-[0.4px] text-[#453A53]">
