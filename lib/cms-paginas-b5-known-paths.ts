@@ -1,6 +1,7 @@
 /** Rutas públicas conocidas: no activar preview 404 Payload con ?cms=1. */
 const EXACT_PUBLIC_PATHS = new Set([
   '/',
+  '/agencia-prestashop',
   '/agencia-shopify',
   '/blog',
   '/blog/q',
