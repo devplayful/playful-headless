@@ -54,6 +54,13 @@ export const SERVICE_LANDING_SCHEMAS = Object.freeze({
     breadcrumbName: 'Agencia Shopify',
     serviceType: 'Shopify',
   }),
+  'agencia-prestashop': Object.freeze({
+    slug: 'agencia-prestashop',
+    path: '/agencia-prestashop',
+    name: 'Agencia PrestaShop: tienda, SEO y migración',
+    breadcrumbName: 'Agencia PrestaShop',
+    serviceType: 'PrestaShop',
+  }),
 });
 
 export type ServiceLandingSlug = keyof typeof SERVICE_LANDING_SCHEMAS;

@@ -55,6 +55,7 @@ export function cmsPreviewRewriteExpected(path) {
     'agencia-diseno-web',
     'agencia-e-commerce',
     'agencia-ux-ui',
+    'agencia-prestashop',
     'agencia-shopify',
   ]);
   if (servicios.has(rootSlug)) return 'servicio-payload';

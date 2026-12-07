@@ -19,6 +19,7 @@ test('sitemap service landings share the Service + BreadcrumbList builders', () 
     'agencia-sem',
     'agencia-diseno-web',
     'agencia-e-commerce',
+    'agencia-prestashop',
     'agencia-shopify',
   ];
   assert.deepEqual(Object.keys(SERVICE_LANDING_SCHEMAS).sort(), [...slugs].sort());
@@ -33,6 +34,11 @@ test('sitemap service landings share the Service + BreadcrumbList builders', () 
       name: 'Agencia Shopify para marcas que ya venden',
       breadcrumbName: 'Agencia Shopify',
       serviceType: 'Shopify',
+    },
+    'agencia-prestashop': {
+      name: 'Agencia PrestaShop: tienda, SEO y migración',
+      breadcrumbName: 'Agencia PrestaShop',
+      serviceType: 'PrestaShop',
     },
     'agencia-seo': { name: 'Agencia SEO', breadcrumbName: 'Agencia SEO', serviceType: 'SEO' },
     'agencia-sem': { name: 'Agencia SEM', breadcrumbName: 'Agencia SEM', serviceType: 'SEM' },
