@@ -120,6 +120,20 @@ test('distinguishes a captured direct visit from missing attribution', () => {
   assert.equal(withUtm.originalAttribution.fbclid, 'QA-FBCLID-TEST');
 });
 
+test('rejects a submission without the message field', () => {
+  assert.throws(() => normalizeWebsiteLead({
+    submissionId: '00000000-0000-4000-8000-000000000000',
+    name: 'Ada',
+    email: 'ada@example.com',
+    message: '',
+    privacyConsent: true,
+    decisionRole: 'owner',
+    salesModel: 'd2c',
+    monthlyRevenue: 'over_100k',
+    projectTiming: '0_30_days',
+  }), SubmissionValidationError);
+});
+
 test('rejects a submission without explicit privacy consent', () => {
   assert.throws(() => normalizeWebsiteLead({
     submissionId: '00000000-0000-4000-8000-000000000000',
