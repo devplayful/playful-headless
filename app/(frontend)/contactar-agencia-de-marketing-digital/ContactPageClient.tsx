@@ -637,6 +637,7 @@ function ContactForm({ casosDeExito, previewSimulation }: ContactPageClientProps
                   <span>
                     Acepto el tratamiento de mis datos según la
                     <a href="/politica-de-privacidad" className="text-purple-700 font-semibold hover:underline ml-1">Política de Privacidad</a>
+                    <span className="text-red-500"> *</span>
                   </span>
                 </label>
                 <label className="flex items-start gap-3 [font-family:var(--font-dm-sans),sans-serif] font-medium text-[12px] leading-[16px] tracking-[0.4px] text-[#453A53]">
