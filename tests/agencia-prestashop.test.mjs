@@ -49,6 +49,8 @@ test('landing keeps one H1, hero art slot and reunion CTAs', () => {
   assert.match(landing, /ServiceFaqAccordion/);
   assert.match(landing, /TwoColumnCtaSection/);
   assert.doesNotMatch(landing, /imagen-nueva-cta-home/);
+  assert.match(landing, /cierre-wN3kL7mP9x/);
+  assert.doesNotMatch(landing, /imageUrl=\{publicWebpIfPresent\(HERO_ART/);
   assert.equal(HERO.cta, 'Reserva una reunión de 30 a 40 minutos');
   assert.equal(CTA.cta, 'Reserva una reunión de 30 a 40 minutos');
   assert.match(landing, /buttonLink=\{SERVICE_BOOKING_HREF\}/);

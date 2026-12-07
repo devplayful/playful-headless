@@ -36,6 +36,7 @@ import {
 const PAGE_URL = canonicalForPath(PRESTASHOP_META.path);
 const HERO_ART_1X = '/images/agencia-prestashop/hero-pR8sT5hP1x@1x.png';
 const HERO_ART_2X = '/images/agencia-prestashop/hero-pR8sT5hP1x@2x.png';
+const CIERRE_ART = '/images/agencia-prestashop/cierre-wN3kL7mP9x.png';
 
 function PrestaShopHeroArt() {
   return (
@@ -94,7 +95,11 @@ function BodyParagraphs({ text, className = 'playful-contenido-p' }: { text: str
 
 function TalkCta() {
   return (
-    <a href={SERVICE_BOOKING_HREF} className="playful-boton !text-[14px] !leading-[18px] md:!text-base md:!leading-normal">
+    <a
+      href={SERVICE_BOOKING_HREF}
+      data-hero-cta="prestashop"
+      className="playful-boton scroll-mb-24 block w-full max-w-[17.5rem] sm:max-w-none sm:w-auto !text-[14px] !leading-[18px] md:!text-base md:!leading-normal"
+    >
       {HERO.cta}
     </a>
   );
@@ -175,7 +180,7 @@ export default async function AgenciaPrestaShopPage() {
       ) : null}
 
       <article className="w-full pb-20">
-        <section data-cta-section="hero" className="relative overflow-hidden">
+        <section data-cta-section="hero" className="relative overflow-hidden pb-24">
           <div className="max-w-[1200px] mx-auto px-4 md:px-6 pt-4 pb-16 md:pb-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
               <div className="space-y-6 md:space-y-8 min-w-0">
@@ -299,8 +304,8 @@ export default async function AgenciaPrestaShopPage() {
           <div className="max-w-[1200px] mx-auto px-4 md:px-6">
             <TwoColumnCtaSection
               contentBgColor="#E9D7FF"
-              imageUrl={publicWebpIfPresent(HERO_ART_1X)}
-              imageAlt="Ilustración de tienda PrestaShop gestionada por el equipo Playful"
+              imageUrl={publicWebpIfPresent(CIERRE_ART)}
+              imageAlt="Ilustración de equipo e-commerce Playful revisando una tienda PrestaShop"
               title={CTA.h2}
               subtitle={CTA.body}
               ctaTitle={CTA.question}
