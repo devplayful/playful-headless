@@ -23,7 +23,6 @@ const APEX = 'https://playfulagency.com';
 
 const LANDING_301 = [
   ['/agencia-woocommerce', '/agencia-e-commerce'],
-  ['/agencia-prestashop', '/agencia-e-commerce'],
   ['/shopify-precios', '/agencia-shopify'],
 ];
 
@@ -34,7 +33,7 @@ const permanent301 = mergeCanibalizacionIntoPermanent301({
 }, categoryRedirects);
 
 test('unpublished landing 404s 301 in one hop to live ecommerce/shopify pages', () => {
-  assert.equal(Object.keys(unpublishedLandingRedirects).length, 3);
+  assert.equal(Object.keys(unpublishedLandingRedirects).length, 2);
 
   for (const [origin, destPath] of LANDING_301) {
     const dest = `${APEX}${destPath}`;
@@ -49,6 +48,13 @@ test('unpublished landing 404s 301 in one hop to live ecommerce/shopify pages', 
     assert.equal(SITEMAP_UNPUBLISHED_PATHS.includes(origin), true, origin);
     assert.equal(getSitemapLocs().includes(`${APEX}${origin}`), false, origin);
   }
+});
+
+test('agencia-prestashop is live but stays out of sitemap until SEO publishes it', () => {
+  assert.equal(unpublishedLandingRedirects['/agencia-prestashop'], undefined);
+  assert.equal(SITEMAP_UNPUBLISHED_PATHS.includes('/agencia-prestashop'), true);
+  assert.equal(SITEMAP_STATIC_PATHS.includes('/agencia-prestashop'), false);
+  assert.equal(getSitemapLocs().includes(`${APEX}/agencia-prestashop`), false);
 });
 
 test('middleware loads unpublished landing redirect map before runtime lookup', () => {

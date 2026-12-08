@@ -6,6 +6,7 @@
     "/[slug]",
     "/admin/[[...segments]]",
     "/cms-servicio-preview/[slug]",
+    "/agencia-prestashop",
     "/agencia-shopify",
     "/api/blog-posts",
     "/api/contact",
@@ -53,6 +54,7 @@
   ],
   "criticalRoutes": [
     "/",
+    "/agencia-prestashop",
     "/agencia-shopify",
     "/api/blog-posts",
     "/api/contact",
